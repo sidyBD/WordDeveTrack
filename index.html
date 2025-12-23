@@ -20,7 +20,7 @@
 
         <div class="sidebar-footer">
             <strong>World DevTrack</strong>
-            <p>Sidy Diop</p>
+            <p>Diop Sidy B.</p>
             <p>Le Cannelier Charles</p>
             <p>Alphonse Raj Jean‑Paul</p>
         </div>
@@ -101,6 +101,68 @@
             </div>
 
         </div>
+
+        <!-- ===== FICHE PAYS ===== -->
+        <div class="card">
+        <h3>Fiche pays</h3>
+
+        <img id="flag" style="width:120px">
+
+        <p><strong>Pays :</strong> <span id="nom"></span></p>
+        <p><strong>Région :</strong> <span id="region"></span></p>
+        <p><strong>Capitale :</strong> <span id="capitale"></span></p>
+        <p><strong>Population :</strong> <span id="population"></span></p>
+        <p><strong>Superficie :</strong> <span id="superficie"></span> km²</p>
+        <p><strong>Densité :</strong> <span id="densite"></span> hab/km²</p>
+        </div>
+
+        <div class="card">
+        <h3>Évolution des indicateurs</h3>
+        <table id="tableau">
+            <thead>
+            <tr>
+                <th>Indicateur</th>
+                <th>2010</th>
+                <th>2024</th>
+                <th>Évolution</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        </div>
+
+        <script>
+fetch("site/data/pays_FRA.json")
+  .then(r => r.json())
+  .then(data => {
+    const p = data.pays;
+
+    document.getElementById("flag").src = p.drapeau;
+    document.getElementById("nom").textContent = p.nom;
+    document.getElementById("region").textContent = p.region;
+    document.getElementById("capitale").textContent = p.capitale;
+    document.getElementById("population").textContent = p.population.toLocaleString();
+    document.getElementById("superficie").textContent = p.superficie.toLocaleString();
+    document.getElementById("densite").textContent = p.densite;
+
+    const tbody = document.querySelector("#tableau tbody");
+
+    data.indicateurs.forEach(i => {
+      const tr = document.createElement("tr");
+      tr.className = i.tendance;
+
+      tr.innerHTML = `
+        <td>${i.nom}</td>
+        <td>${i["2010"] ?? "—"}</td>
+        <td>${i["2024"] ?? "—"}</td>
+        <td>${i.evolution ?? "—"}</td>
+      `;
+
+      tbody.appendChild(tr);
+    });
+  });
+</script>
+
 
     </div>
 

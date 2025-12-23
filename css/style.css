@@ -96,3 +96,30 @@ body {
     max-height: 280px;
     object-fit: contain;
 }
+
+
+/* ========== TABLE ========== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+tr.positive {
+  background-color: #d4edda;
+}
+
+tr.negative {
+  background-color: #f8d7da;
+}
+
+tr.neutre {
+  background-color: #eee;
+}
+
