@@ -1,0 +1,3 @@
+requests # pour faire des requêtes HTTP
+matplotlib # pour la visualisation de données
+sqlite3 # pour la gestion de bases de données SQLite

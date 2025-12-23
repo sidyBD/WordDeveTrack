@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard World DevTrack</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ============ SIDEBAR ============ -->
+    <div class="sidebar">
+        <h2>Mon Dashboard</h2>
+        <a href="index_pays.html">🌍 Dashboard du pays</a>
+        <a href="#">Accueil</a>
+        <a href="#graphiques">Graphiques</a>
+
+
+        <div class="sidebar-footer">
+            <strong>World DevTrack</strong>
+            <p>Sidy Diop</p>
+            <p>Le Cannelier Charles</p>
+            <p>Alphonse Raj Jean‑Paul</p>
+        </div>
+    </div>
+
+    <!-- ============ MAIN ============ -->
+    <div class="main">
+
+        <!-- Header -->
+        <div class="header">
+            <h1>Dashboard World DevTrack</h1>
+        </div>
+
+        <!-- ================= KPI TEXTE ================= -->
+        <div class="content">
+
+            <div class="card">
+                <h3>📊 Économie</h3>
+                <p>PIB courant : <strong id="kpi-pib">3 160 442 622 465.08</strong></p>
+                <p>PIB par habitant : <strong id="kpi-pib-hab">46 103.08</strong></p>
+            </div>
+
+            <div class="card">
+                <h3>👥 Société</h3>
+                <p>Taux de pauvreté : <strong id="kpi-pauvrete">15.60</strong></p>
+                <p>Espérance de vie : <strong id="kpi-vie">82.93</strong></p>
+            </div>
+
+            <div class="card">
+                <h3>💻 Numérique & Éducation</h3>
+                <p>Utilisateurs Internet : <strong id="kpi-internet">88.65</strong></p>
+                <p>Dépenses d’éducation : <strong id="kpi-education">5.32</strong></p>
+            </div>
+
+            <div class="card">
+                <h3>🌍 Migration</h3>
+                <p>Migration nette : <strong id="kpi-migration">90 527.00</strong></p>
+            </div>
+
+        </div>
+
+
+        <!-- ================= GRAPHIQUES ================= -->
+        <div class="header" id="graphiques">
+            <h1>Graphiques des indicateurs</h1>
+        </div>
+
+        <div class="content">
+
+            <div class="card">
+                <h3>PIB par habitant (2024)</h3>
+                <img src="site/graphs/economie.png" alt="PIB par habitant">
+            </div>
+
+            <div class="card">
+                <h3>Données taux de pauvreté pas disponibles ❌</h3>
+                <img src="site/graphs/pauvrete.png" alt="Taux de pauvreté">
+            </div>
+
+            <div class="card">
+                <h3>Données dépenses d’éducation pas disponibles ❌</h3>
+                <img src="site/graphs/education.png" alt="Dépenses éducation">
+            </div>
+
+        </div>
+
+        <div class="content">
+
+            <div class="card">
+                <h3>Migration nette</h3>
+                <img src="site/graphs/migration.png" alt="Migration nette">
+            </div>
+
+            <div class="card">
+                <h3>Progression Internet (2010–2024)</h3>
+                <img src="site/graphs/progression_internet_2010_2024.png"
+                     alt="Progression Internet">
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+<!-- CSS -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Mon Dashboard</h2>
+        <a href="/">Dashboard</a>
+        
+        <div class="sidebar-footer">
+            <strong>World DevTrack</strong>
+            <p>Sidy Diop</p>
+            <p>Le Cannelier Charles</p>
+            <p>Alphonse Raj Jean‑Paul</p>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h1>Dashboard World Devtrack du pays</h1>
+        </div>
+        <div class="content">
+            <div class="card">
+                <h3 style="text-align: center;">Choix de pays</h3>
+                <select id="paysSelect" style="width: 100%; padding: 8px;" ><option value=" "></option></select>
+            </div>
+
+        <div class="content">
+            <div class="card">
+                <h3>Statistiques du pays</h3> <!---- Affiche le nom du pays sélectionné ---->
+                <p>Nom du pays : <strong id="nomPays">—</strong></p>
+
+                    </div>
+
+            
+        </div>
+        </div>
+            <!-- ================= KPI TEXTE ================= -->
+<div class="header">
+            <h1>Indicateurs clés</h1>
+        </div>
+    <div class="content">
+            
+            <div class="card">
+                <h3>📊 Économie</h3>
+                <p>PIB courant (NY.GDP.MKTP.CD) :
+                    <strong id="PIB">—</strong>
+                </p>
+                <p>PIB par habitant (NY.GDP.PCAP.CD) :
+                    <strong id="PIB_habitant">—</strong>
+                </p>
+            </div>
+    
+
+            <div class="card">
+                <h3>👥 Société</h3>
+                <p>Taux de pauvreté (SI.POV.NAHC) :
+                    <strong id="pauvrete">—</strong>
+                </p>
+                <p>Espérance de vie (SP.DYN.LE00.IN) :
+                    <strong id="esperance_vie">—</strong>
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>💻 Numérique & Éducation</h3>
+                <p>Utilisateurs Internet (IT.NET.USER.ZS) :
+                    <strong id="internet">—</strong>
+                </p>
+                <p>Dépenses d’éducation (SE.XPD.TOTL.GD.ZS) :
+                    <strong id="education">—</strong>
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🌍 Migration</h3>
+                <p>Migration nette (SM.POP.NETM) :
+                    <strong id="migration">—</strong>
+                </p>
+            </div>
+
+<script>
+
+function viderIndicateurs() {
+    const ids = [
+        "PIB",
+        "PIB_habitant",
+        "pauvrete",
+        "esperance_vie",
+        "internet",
+        "education",
+        "migration"
+    ];
+
+    ids.forEach(id => {
+        document.getElementById(id).textContent = "";
+    });
+}
+
+
+
+
+async function chargerPays() {
+    const response = await fetch("/api/pays");
+    const pays = await response.json();
+
+    const select = document.getElementById("paysSelect");
+
+    pays.forEach(p => {
+        const option = document.createElement("option");
+        option.value = p.code3;
+        option.textContent = p.nom;
+        select.appendChild(option);
+    });
+}
+
+async function chargerIndicateurs(code3) {
+    const response = await fetch(`/api/indicateurs/${code3}`);
+    const data = await response.json();
+
+    document.getElementById("PIB").textContent =
+        data["NY.GDP.MKTP.CD"] ?? "—";
+
+    document.getElementById("PIB_habitant").textContent =
+        data["NY.GDP.PCAP.CD"] ?? "—";
+
+    document.getElementById("pauvrete").textContent =
+        data["SI.POV.NAHC"] ?? "—";
+
+    document.getElementById("esperance_vie").textContent =
+        data["SP.DYN.LE00.IN"] ?? "—";
+
+    document.getElementById("internet").textContent =
+        data["IT.NET.USER.ZS"] ?? "—";
+
+    document.getElementById("education").textContent =
+        data["SE.XPD.TOTL.GD.ZS"] ?? "—";
+
+    document.getElementById("migration").textContent =
+        data["SM.POP.NETM"] ?? "—";
+}
+
+// FILTRE PAR PAYS 
+document.getElementById("paysSelect").addEventListener("change", function () {
+    const code3 = this.value;
+    const nom = this.options[this.selectedIndex].text;
+
+    if (!code3 || code3.trim() === "") {
+        document.getElementById("nomPays").textContent = "";
+        viderIndicateurs();
+        return;
+    }
+
+    document.getElementById("nomPays").textContent = nom;
+    chargerIndicateurs(code3);
+});
+
+
+chargerPays();
+</script>
+
+
+
+
+</body>
+</html>
