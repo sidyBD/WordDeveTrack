@@ -49,7 +49,8 @@ world-devtrack/
 
 ---
 
-## 📦 Installation
+## Installation
+Choisir méthode 1 ou 2
 
 ### 1️⃣ Créer un environnement virtuel (optionnel mais recommandé)
 
@@ -68,7 +69,7 @@ env\Scripts\activate
 source env/bin/activate
 ```
 
-### Installer les dépendances
+### 2️⃣ Installer les dépendances
 
 ```bash
 pip install -r requirements.txt
