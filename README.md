@@ -49,7 +49,7 @@ world-devtrack/
 
 ---
 
-## 📦 Installation
+## Installation
 Choisir méthode 1 ou 2
 
 ### 1️⃣ Créer un environnement virtuel (optionnel mais recommandé)
