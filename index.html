@@ -133,9 +133,9 @@
         </div>
 
         <script>
-fetch("site/data/pays_FRA.json")
-  .then(r => r.json())
-  .then(data => {
+    fetch("site/data/pays_FRA.json")
+    .then(r => r.json())
+    .then(data => {
     const p = data.pays;
 
     document.getElementById("flag").src = p.drapeau;
