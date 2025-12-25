@@ -1,0 +1,49 @@
+{
+  "pays": {
+    "code": "CAN",
+    "nom": "Canada",
+    "region": "Americas",
+    "capitale": "Ottawa",
+    "population": 41651653,
+    "superficie": 9984670.0,
+    "densite": 4.17,
+    "drapeau": "https://flagcdn.com/w320/ca.png"
+  },
+  "indicateurs": [
+    {
+      "nom": "PIB / habitant",
+      "2010": 47560.6666009406,
+      "2024": 54340.3477224733,
+      "evolution": 6779.68,
+      "tendance": "positive"
+    },
+    {
+      "nom": "Espérance de vie",
+      "2010": 81.3221951219512,
+      "2024": null,
+      "evolution": null,
+      "tendance": "neutre"
+    },
+    {
+      "nom": "Internet",
+      "2010": 80.3,
+      "2024": null,
+      "evolution": null,
+      "tendance": "neutre"
+    },
+    {
+      "nom": "Dépenses éducation",
+      "2010": 5.356369972229,
+      "2024": null,
+      "evolution": null,
+      "tendance": "neutre"
+    },
+    {
+      "nom": "Pauvreté",
+      "2010": null,
+      "2024": null,
+      "evolution": null,
+      "tendance": "neutre"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "pays": {
+    "code": "FIN",
+    "nom": "Finlande",
+    "region": "Europe",
+    "capitale": "Helsinki",
+    "population": 5650325,
+    "superficie": 338455.0,
+    "densite": 16.69,
+    "drapeau": "https://flagcdn.com/w320/fi.png"
+  },
+  "indicateurs": [
+    {
+      "nom": "PIB / habitant",
+      "2010": 46506.2919016566,
+      "2024": 53149.7671934051,
+      "evolution": 6643.48,
+      "tendance": "positive"
+    },
+    {
+      "nom": "Espérance de vie",
+      "2010": 79.8707317073171,
+      "2024": null,
+      "evolution": null,
+      "tendance": "neutre"
+    },
+    {
+      "nom": "Internet",
+      "2010": 86.89,
+      "2024": null,
+      "evolution": null,
+      "tendance": "neutre"
+    },
+    {
+      "nom": "Dépenses éducation",
+      "2010": 6.504310131073,
+      "2024": null,
+      "evolution": null,
+      "tendance": "neutre"
+    },
+    {
+      "nom": "Pauvreté",
+      "2010": 13.7,
+      "2024": null,
+      "evolution": null,
+      "tendance": "neutre"
+    }
+  ]
+}

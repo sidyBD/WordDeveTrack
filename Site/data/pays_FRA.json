@@ -1,5 +1,6 @@
 {
   "pays": {
+    "code": "FRA",
     "nom": "France",
     "region": "Europe",
     "capitale": "Paris",

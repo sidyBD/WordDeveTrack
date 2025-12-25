@@ -107,6 +107,20 @@
         <div class="card">
         <h3>Fiche pays</h3>
 
+        <div>
+
+            <select id="select-pays">
+                <option value="FRA">France</option>
+                <option value="DEU">Allemagne</option>
+                <option value="CAN">Canada</option>
+                <option value="ESP">Espagne</option>
+                <option value="USA">États-Unis</option>
+                <option value="FIN">Finlande</option>
+                <option value="ITA">Italie</option>
+                <option value="GBR">Royaume-Uni</option>
+            </select>
+        </div>
+
         <img id="flag" style="width:120px">
 
         <p><strong>Pays :</strong> <span id="nom"></span></p>
@@ -133,36 +147,57 @@
         </div>
 
         <script>
-    fetch("site/data/pays_FRA.json")
-    .then(r => r.json())
+function chargerPays(codePays) {
+  fetch(`site/data/pays_${codePays}.json`)
+    .then(r => {
+      if (!r.ok) throw new Error("Fichier JSON introuvable");
+      return r.json();
+    })
     .then(data => {
-    const p = data.pays;
+      const p = data.pays;
 
-    document.getElementById("flag").src = p.drapeau;
-    document.getElementById("nom").textContent = p.nom;
-    document.getElementById("region").textContent = p.region;
-    document.getElementById("capitale").textContent = p.capitale;
-    document.getElementById("population").textContent = p.population.toLocaleString();
-    document.getElementById("superficie").textContent = p.superficie.toLocaleString();
-    document.getElementById("densite").textContent = p.densite;
+      // Infos générales
+      document.getElementById("flag").src = p.drapeau;
+      document.getElementById("nom").textContent = p.nom;
+      document.getElementById("region").textContent = p.region;
+      document.getElementById("capitale").textContent = p.capitale;
+      document.getElementById("population").textContent = p.population.toLocaleString();
+      document.getElementById("superficie").textContent = p.superficie.toLocaleString();
+      document.getElementById("densite").textContent = p.densite;
 
-    const tbody = document.querySelector("#tableau tbody");
+      // Tableau indicateurs
+      const tbody = document.querySelector("#tableau tbody");
+      tbody.innerHTML = ""; // 🔥 vider avant de recharger
 
-    data.indicateurs.forEach(i => {
-      const tr = document.createElement("tr");
-      tr.className = i.tendance;
+      data.indicateurs.forEach(i => {
+        const tr = document.createElement("tr");
+        tr.className = i.tendance;
 
-      tr.innerHTML = `
-        <td>${i.nom}</td>
-        <td>${i["2010"] ?? "—"}</td>
-        <td>${i["2024"] ?? "—"}</td>
-        <td>${i.evolution ?? "—"}</td>
-      `;
+        tr.innerHTML = `
+          <td>${i.nom}</td>
+          <td>${i["2010"] ?? "—"}</td>
+          <td>${i["2024"] ?? "—"}</td>
+          <td>${i.evolution ?? "—"}</td>
+        `;
 
-      tbody.appendChild(tr);
+        tbody.appendChild(tr);
+      });
+    })
+    .catch(err => {
+      console.error(err);
+      alert("Erreur lors du chargement des données du pays");
     });
-  });
+}
+
+/* 🔄 Changement de pays */
+document.getElementById("select-pays").addEventListener("change", e => {
+  chargerPays(e.target.value);
+});
+
+/* 🇫🇷 Chargement initial */
+chargerPays("FRA");
 </script>
+
 
 
     </div>

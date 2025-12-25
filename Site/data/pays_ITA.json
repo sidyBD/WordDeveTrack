@@ -1,0 +1,49 @@
+{
+  "pays": {
+    "code": "ITA",
+    "nom": "Italie",
+    "region": "Europe",
+    "capitale": "Rome",
+    "population": 58927633,
+    "superficie": 301336.0,
+    "densite": 195.55,
+    "drapeau": "https://flagcdn.com/w320/it.png"
+  },
+  "indicateurs": [
+    {
+      "nom": "PIB / habitant",
+      "2010": 35856.8625485539,
+      "2024": 40385.3413957669,
+      "evolution": 4528.48,
+      "tendance": "positive"
+    },
+    {
+      "nom": "Espérance de vie",
+      "2010": 82.0365853658537,
+      "2024": null,
+      "evolution": null,
+      "tendance": "neutre"
+    },
+    {
+      "nom": "Internet",
+      "2010": 53.68,
+      "2024": 89.2207,
+      "evolution": 35.54,
+      "tendance": "positive"
+    },
+    {
+      "nom": "Dépenses éducation",
+      "2010": 4.31625986099243,
+      "2024": null,
+      "evolution": null,
+      "tendance": "neutre"
+    },
+    {
+      "nom": "Pauvreté",
+      "2010": 19.8,
+      "2024": null,
+      "evolution": null,
+      "tendance": "neutre"
+    }
+  ]
+}
