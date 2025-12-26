@@ -146,13 +146,6 @@ Les graphiques :
 Matplotlib est utilisé pour les graphiques.
 
 
-
-### Génération KPI
-```bash
-python scripts/requetes.py
-```
-
-
 ### Génération fiches pays
 ```bash
 python scripts/fiche_pays.py
