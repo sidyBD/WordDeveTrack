@@ -4,7 +4,7 @@ import os
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.path.join(BASE_DIR, "data", "worlddev.db")
 HTML_PATH = os.path.join(BASE_DIR, "index.html")
-OUTPUT_HTML = os.path.join(BASE_DIR, "Site", "generated", "fiche_pays.html")
+OUTPUT_HTML = os.path.join(BASE_DIR, "Site", "générer", "fiche_pays.html")
 
 INDICATEURS = {
     "NY.GDP.MKTP.CD": "kpi-pib",

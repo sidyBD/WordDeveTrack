@@ -14,29 +14,45 @@ Ce projet a pour objectif de visualiser et comparer des indicateurs de développ
 
 ##  Structure du projet: 
 ```bash
-world-devtrack/
-││
-├── css/
-│ └── style.css # Style du site web
+WordDevTrack/
+│
+│   └── style.css  # Fichier CSS pour le style du site web
 │
 ├── data/
-│ └── worlddev.db # Base de données SQLite
+│   └── worlddev.db  # Base de données SQLite contenant les indicateurs de développement
 │
 ├── scripts/
-│ ├── collecte.py # Définition des pays et indicateurs
-│ ├── gestionnaire_bdd.py # Création et remplissage de la base de données
-│ ├── requetes.py # Requêtes KPI depuis la BDD
-│ └── graphiques.py # Génération des graphiques avec matplotlib
+│   ├── __pycache__/  # Dossier pour les fichiers compilés Python
+│   ├── collecte.py  # Script pour collecter les données des pays et indicateurs
+│   ├── gestionnaire_bdd.py  # Script pour gérer la base de données
+│   ├── graphiques.py  # Script pour générer les graphiques
+│   ├── requetes.py  # Script pour générer les KPI
+│   └── fiche_pays.py  # Script pour créer les fiches pays
 │
-├── site/
-│ ├── index.html # Dashboard principal
-│ └── index_pays.html # Page pays 
+├── site/  # Dossier contenant les fichiers du site web
+│   ├── data/
+│   │   ├── pays_FRA.json  # Données pour la France
+│   │   ├── pays_DEU.json  # Données pour l'Allemagne
+│   │   ├── pays_ESP.json  # Données pour l'Espagne
+│   │   ├── pays_ITA.json  # Données pour l'Italie
+│   │   └── etc  # Autres fichiers de données
+│   │
+│   ├── graphs/
+│   │   ├── economie.png  # Graphique sur l'économie
+│   │   ├── pauvrete.png  # Graphique sur la pauvreté
+│   │   ├── education.png  # Graphique sur l'éducation
+│   │   ├── migration.png  # Graphique sur la migration
+│   │   └── progression_internet_2010_2024.png  # Graphique sur la progression d'Internet
+│   │
+│   └── generer/  # Dossier pour les fichiers générés
 │
-├── requirements.txt # Dépendances Python
-├── README.md # Documentation
-├── LICENSE
-└── SAE_sujet.pdf
-
+├── index.html  # Page d'accueil du site web
+├── index_pays.html  # Page pour afficher les informations par pays
+│
+├── README.md  # Documentation du projet
+├── requirements.txt  # Liste des dépendances Python
+├── LICENSE  # Fichier de licence
+└── SAE_sujet.pdf  # Sujet de la SAE
 ```
 
 
@@ -143,16 +159,23 @@ python scripts/fiche_pays.py
 ```
 
 ###  Site web
-Le site est entièrement statique.
 
 Fichiers principaux :
 ```bash
 site/index.html
 css/style.css
 ```
+Lancer avec l'extension Live Server
+
+ou
+
 Pour afficher le site :
-- double-cliquer sur index.html
-- ou ouvrir avec un navigateur
+```bash
+python -m http.server
+```
+puis ouvre dans le navigateur: http://localhost:8000/index.html
+
+
 
 
 ### Objectif pédagogique
