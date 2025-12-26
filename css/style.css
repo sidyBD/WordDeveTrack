@@ -1,14 +1,17 @@
+/* ========== RESET ========== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* ========== BASE ========== */
 body {
     font-family: Arial, sans-serif;
     display: flex;
     min-height: 100vh;
     background-color: #f4f6f8;
+    color: #2c3e50;
 }
 
 /* ========== SIDEBAR ========== */
@@ -51,7 +54,7 @@ body {
     opacity: 0.8;
 }
 
-/* ========== MAIN CONTENT ========== */
+/* ========== MAIN ========== */
 .main {
     margin-left: 250px;
     flex: 1;
@@ -59,16 +62,33 @@ body {
     flex-direction: column;
 }
 
+/* ========== HEADER ========== */
 .header {
     background-color: #ffffff;
     padding: 15px 20px;
     border-bottom: 1px solid #ddd;
     display: flex;
     justify-content: center;
+    align-items: center;
 }
 
 .header h1 {
     font-size: 20px;
+}
+
+/* ========== SELECT PAYS ========== */
+.select-pays {
+    margin: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.select-pays input {
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    width: 220px;
 }
 
 /* ========== CONTENT GRID ========== */
@@ -88,38 +108,72 @@ body {
 }
 
 .card h3 {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.card p {
+    margin-bottom: 6px;
+    font-size: 14px;
 }
 
 .card img {
     width: 100%;
-    max-height: 280px;
+    max-height: 200px;
     object-fit: contain;
+    margin-top: 10px;
 }
 
+/* ========== TABLE INDICATEURS ========== */
+.table-container {
+    grid-column: 1 / -1;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
 
-/* ========== TABLE ========== */
+.table-container h3 {
+    margin-bottom: 15px;
+}
 
 table {
-  width: 100%;
-  border-collapse: collapse;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    background-color: #ecf0f1;
+    font-weight: bold;
 }
 
 th, td {
-  border: 1px solid #ddd;
-  padding: 8px;
-  text-align: center;
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
 }
 
+/* ========== TENDANCES ========== */
 tr.positive {
-  background-color: #d4edda;
+    background-color: #d4edda;
 }
 
 tr.negative {
-  background-color: #f8d7da;
+    background-color: #f8d7da;
 }
 
 tr.neutre {
-  background-color: #eee;
+    background-color: #eeeeee;
 }
 
+/* ========== RESPONSIVE ========== */
+@media (max-width: 800px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+}

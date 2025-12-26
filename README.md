@@ -30,13 +30,6 @@ WordDevTrack/
 │   └── fiche_pays.py  # Script pour créer les fiches pays
 │
 ├── site/  # Dossier contenant les fichiers du site web
-│   ├── data/
-│   │   ├── pays_FRA.json  # Données pour la France
-│   │   ├── pays_DEU.json  # Données pour l'Allemagne
-│   │   ├── pays_ESP.json  # Données pour l'Espagne
-│   │   ├── pays_ITA.json  # Données pour l'Italie
-│   │   └── etc  # Autres fichiers de données
-│   │
 │   ├── graphs/
 │   │   ├── economie.png  # Graphique sur l'économie
 │   │   ├── pauvrete.png  # Graphique sur la pauvreté
@@ -158,16 +151,7 @@ Fichiers principaux :
 site/index.html
 css/style.css
 ```
-Lancer avec l'extension Live Server
-
-ou
-
-Pour afficher le site :
-```bash
-python -m http.server
-```
-puis ouvre dans le navigateur: http://localhost:8000/index.html
-
+Lancer en double cliquant sur index.html
 
 
 
